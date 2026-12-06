@@ -1,89 +1,81 @@
 # LPC1768 Alert System With GSM
 
-## Description
+## Project Description
 
-This project is an embedded-based appliance control and alert system developed using the LPC1768 ARM Cortex-M3 microcontroller and Embedded C.
+This project is an embedded-based appliance alert system developed using the **LPC1768 ARM Cortex-M3 microcontroller** and Embedded C.
 
-The system uses GPIO for controlling a fan, two lights and a buzzer. A 16x2 LCD displays the appliance status, while an external interrupt (EINT0) provides manual override functionality.
-
-A GSM module is integrated through UART communication to send SMS notifications when the manual override is activated.
+The system uses an external interrupt to activate a manual override. When the interrupt is triggered, the system switches OFF the fan, lights and buzzer, updates the LCD display and sends an SMS alert to a predefined mobile number through a GSM module using UART communication.
 
 ## Features
 
-- Fan ON/OFF control using GPIO
-- Independent control of two lights
-- 16x2 LCD status monitoring
+- LPC1768 ARM Cortex-M3 microcontroller
+- Fan and light control using GPIO
+- LCD display for system status monitoring
+- External interrupt (EINT0) for manual override
 - Buzzer control
-- External interrupt (EINT0) based manual override
 - GSM-based SMS alert notification
 - UART communication between LPC1768 and GSM module
-- All outputs turned OFF during manual override
 
 ## Hardware Requirements
 
-- LPC1768 ARM Cortex-M3 Development Board
-- GSM Module (SIM800L / SIM900A, depending on implementation)
+- LPC1768 Development Board
+- GSM Module (SIM800L / SIM900A, depending on hardware used)
 - 16x2 LCD Display
 - DC Motor / Fan
 - LEDs
 - Buzzer
 - Push Button
-- Connecting Wires
-- Suitable external power supply for GSM module
+- Suitable power supply
 
 ## Software Requirements
 
-- Keil uVision 4
+- Keil µVision 4
 - Embedded C
-- LPC1768 CMSIS Library
+- LPC1768 CMSIS / Device Support
+- Flash Magic (for programming the microcontroller)
 
 ## Communication Protocols
 
-- UART – GSM module communication
-- GPIO – Appliance control
-- External Interrupt – Manual override
+| Communication | Purpose |
+|---|---|
+| UART | Communication between LPC1768 and GSM module |
+| GPIO | Fan, LED and buzzer control |
+| External Interrupt | Manual override activation |
 
 ## Working Principle
 
-1. The LPC1768 initializes GPIO, LCD, UART and external interrupt configurations.
-2. The fan and two lights are controlled through GPIO pins.
-3. The LCD displays the current system status.
-4. When the external interrupt is triggered, the system activates manual override.
-5. The fan, lights and buzzer are turned OFF.
-6. The GSM module sends an SMS alert to the configured mobile number.
-7. The LCD displays the manual override status.
+1. The LPC1768 initializes the system clock, GPIO, LCD, UART and external interrupt.
+2. The LCD displays the initial appliance status.
+3. When the external interrupt (EINT0) is triggered, the interrupt flag is set.
+4. The main program detects the interrupt flag.
+5. The fan, lights and buzzer are switched OFF.
+6. The LCD displays **MANUAL OVERRIDE – ALL OUTPUTS OFF**.
+7. The GSM module sends an SMS alert to the predefined mobile number.
+8. The interrupt flag is reset.
 
-## Project Structure
+## Project Folder Structure
 
 ```text
 LPC1768-Alert-System-With-GSM/
 │
+├── README.md
 ├── main.c
-├── gsm.c
-├── gsm.h
-├── uart.h
-├── lcd.h
 ├── interrupt.c
-├── interrupt.h
-└── README.md
+├── intreruppt.h
+├── lcd.h
+├── uart.c
+├── uart.h
+└── gsm.h
 ```
 
-## Applications
-
-- Embedded home automation
-- Remote alert notification systems
-- Appliance control systems
-- Interrupt-based embedded applications
-- GSM-based monitoring systems
+Note: GSM functions are currently integrated directly into `main.c`. The separate `gsm.h` file is optional and is not required by this implementation.
 
 ## Author
 
-Gopi
+**Gopi**
 
-Electronics and Communication Engineering
+Electronics and Communication Engineering (ECE)
 
-Embedded Systems | Embedded C | ARM Cortex-M3 (LPC1768)
+## Project Status
 
----
-
-**Note:** This version extends the LPC1768 Alert System by integrating GSM communication for SMS-based alert notifications.
+GSM integration code added. Hardware testing and SMS delivery verification are pending.
