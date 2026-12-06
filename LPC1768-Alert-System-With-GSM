@@ -1,0 +1,28 @@
+# LPC1768 Alert System With GSM
+
+## Description
+
+This project is an embedded-based appliance control and alert system developed using the LPC1768 ARM Cortex-M3 microcontroller and Embedded C.
+
+The system uses GPIO for controlling a fan, two lights and a buzzer. A 16x2 LCD displays the appliance status, while an external interrupt (EINT0) provides manual override functionality.
+
+A GSM module is integrated through UART communication to send SMS notifications when the manual override is activated.
+
+## Features
+
+- Fan ON/OFF control using GPIO
+- Independent control of two lights
+- 16x2 LCD status monitoring
+- Buzzer control
+- External interrupt (EINT0) based manual override
+- GSM-based SMS alert notification
+- UART communication between LPC1768 and GSM module
+- All outputs turned OFF during manual override
+
+## Hardware Requirements
+
+- LPC1768 ARM Cortex-M3 Development Board
+- GSM Module (SIM800L / SIM900A, depending on implementation)
+- 16x2 LCD Display
+- DC Motor / Fan
+-
